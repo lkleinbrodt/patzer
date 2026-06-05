@@ -3,6 +3,7 @@
 
 token: ""
 url: "https://lichess.org/"
+abort_time: 45
 quit_after_all_games_finish: true
 
 engine:
@@ -87,7 +88,7 @@ matchmaking:
   allow_matchmaking: true
   allow_during_games: true
   challenge_variant: "standard"
-  challenge_timeout: 0
+  challenge_timeout: 2
   challenge_initial_time:
     - 60
     - 120
@@ -97,7 +98,8 @@ matchmaking:
     - 1
     - 2
   opponent_max_rating: 2000
-  rating_preference: "none"
+  rating_preference: "high"
+  opponent_rating_difference: 400
   challenge_mode: "rated"
   challenge_filter: fine
   include_challenge_block_list: false

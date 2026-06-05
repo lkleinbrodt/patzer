@@ -1,0 +1,269 @@
+{
+  "_timestamp": 1780650016,
+  "bots": {
+    "patzer_v1": {
+      "total_games": 586,
+      "total_win": 134,
+      "total_loss": 331,
+      "total_draw": 121,
+      "perfs": {
+        "bullet": {
+          "rating": 1204,
+          "games": 223,
+          "rd": 54
+        },
+        "blitz": {
+          "rating": 1086,
+          "games": 190,
+          "rd": 54
+        },
+        "rapid": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "classical": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "correspondence": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        }
+      }
+    },
+    "patzer_v2b": {
+      "total_games": 499,
+      "total_win": 187,
+      "total_loss": 212,
+      "total_draw": 100,
+      "perfs": {
+        "bullet": {
+          "rating": 1351,
+          "games": 207,
+          "rd": 54
+        },
+        "blitz": {
+          "rating": 1286,
+          "games": 171,
+          "rd": 54
+        },
+        "rapid": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "classical": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "correspondence": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        }
+      }
+    },
+    "patzer_v3": {
+      "total_games": 572,
+      "total_win": 324,
+      "total_loss": 175,
+      "total_draw": 73,
+      "perfs": {
+        "bullet": {
+          "rating": 1502,
+          "games": 245,
+          "rd": 54
+        },
+        "blitz": {
+          "rating": 1380,
+          "games": 178,
+          "rd": 54
+        },
+        "rapid": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "classical": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "correspondence": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        }
+      }
+    },
+    "patzer_v4": {
+      "total_games": 372,
+      "total_win": 231,
+      "total_loss": 97,
+      "total_draw": 44,
+      "perfs": {
+        "bullet": {
+          "rating": 1573,
+          "games": 140,
+          "rd": 56
+        },
+        "blitz": {
+          "rating": 1466,
+          "games": 122,
+          "rd": 57
+        },
+        "rapid": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "classical": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "correspondence": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        }
+      }
+    },
+    "patzer_v5": {
+      "total_games": 402,
+      "total_win": 263,
+      "total_loss": 107,
+      "total_draw": 32,
+      "perfs": {
+        "bullet": {
+          "rating": 1654,
+          "games": 173,
+          "rd": 54
+        },
+        "blitz": {
+          "rating": 1477,
+          "games": 112,
+          "rd": 56
+        },
+        "rapid": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "classical": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "correspondence": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        }
+      }
+    },
+    "patzer_v6": {
+      "total_games": 851,
+      "total_win": 577,
+      "total_loss": 208,
+      "total_draw": 66,
+      "perfs": {
+        "bullet": {
+          "rating": 1641,
+          "games": 344,
+          "rd": 45
+        },
+        "blitz": {
+          "rating": 1623,
+          "games": 231,
+          "rd": 45
+        },
+        "rapid": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "classical": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "correspondence": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        }
+      }
+    },
+    "patzer_v7": {
+      "total_games": 27,
+      "total_win": 18,
+      "total_loss": 9,
+      "total_draw": 0,
+      "perfs": {
+        "bullet": {
+          "rating": 1835,
+          "games": 12,
+          "rd": 158
+        },
+        "blitz": {
+          "rating": 1627,
+          "games": 10,
+          "rd": 175
+        },
+        "rapid": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "classical": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "correspondence": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        }
+      }
+    },
+    "patzer_v8": {
+      "total_games": 371,
+      "total_win": 245,
+      "total_loss": 98,
+      "total_draw": 28,
+      "perfs": {
+        "bullet": {
+          "rating": 1710,
+          "games": 154,
+          "rd": 45
+        },
+        "blitz": {
+          "rating": 1598,
+          "games": 102,
+          "rd": 49
+        },
+        "rapid": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "classical": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        },
+        "correspondence": {
+          "rating": 3000,
+          "games": 0,
+          "rd": 500
+        }
+      }
+    }
+  }
+}
