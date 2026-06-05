@@ -1,45 +1,85 @@
 {
-  "generated_at": "2026-05-06T23:06:01.353544+00:00",
+  "generated_at": "2026-06-05T22:20:47.784530+00:00",
   "by_version": [
     {
       "version": "patzer_v1",
-      "games": 155,
-      "wins": 38,
-      "draws": 30,
-      "losses": 87,
-      "win_rate": 0.245,
-      "draw_rate": 0.194,
-      "loss_rate": 0.561
+      "games": 573,
+      "wins": 133,
+      "draws": 121,
+      "losses": 319,
+      "win_rate": 0.232,
+      "draw_rate": 0.211,
+      "loss_rate": 0.557
     },
     {
       "version": "patzer_v2",
-      "games": 105,
-      "wins": 32,
-      "draws": 19,
-      "losses": 54,
-      "win_rate": 0.305,
-      "draw_rate": 0.181,
-      "loss_rate": 0.514
+      "games": 499,
+      "wins": 187,
+      "draws": 100,
+      "losses": 212,
+      "win_rate": 0.375,
+      "draw_rate": 0.2,
+      "loss_rate": 0.425
     },
     {
       "version": "patzer_v3",
-      "games": 201,
-      "wins": 126,
-      "draws": 23,
-      "losses": 52,
-      "win_rate": 0.627,
-      "draw_rate": 0.114,
-      "loss_rate": 0.259
+      "games": 572,
+      "wins": 324,
+      "draws": 73,
+      "losses": 175,
+      "win_rate": 0.566,
+      "draw_rate": 0.128,
+      "loss_rate": 0.306
     },
     {
       "version": "patzer_v4",
-      "games": 3,
-      "wins": 3,
+      "games": 372,
+      "wins": 231,
+      "draws": 44,
+      "losses": 97,
+      "win_rate": 0.621,
+      "draw_rate": 0.118,
+      "loss_rate": 0.261
+    },
+    {
+      "version": "patzer_v5",
+      "games": 402,
+      "wins": 263,
+      "draws": 32,
+      "losses": 107,
+      "win_rate": 0.654,
+      "draw_rate": 0.08,
+      "loss_rate": 0.266
+    },
+    {
+      "version": "patzer_v6",
+      "games": 452,
+      "wins": 307,
+      "draws": 34,
+      "losses": 111,
+      "win_rate": 0.679,
+      "draw_rate": 0.075,
+      "loss_rate": 0.246
+    },
+    {
+      "version": "patzer_v7",
+      "games": 27,
+      "wins": 18,
       "draws": 0,
-      "losses": 0,
-      "win_rate": 1.0,
+      "losses": 9,
+      "win_rate": 0.667,
       "draw_rate": 0.0,
-      "loss_rate": 0.0
+      "loss_rate": 0.333
+    },
+    {
+      "version": "patzer_v8",
+      "games": 194,
+      "wins": 130,
+      "draws": 18,
+      "losses": 46,
+      "win_rate": 0.67,
+      "draw_rate": 0.093,
+      "loss_rate": 0.237
     }
   ]
 }

@@ -1,47 +1,47 @@
 {
-  "generated_at": "2026-05-06T23:06:01.352935+00:00",
+  "generated_at": "2026-06-05T22:20:47.780619+00:00",
   "buckets": [
     {
       "label": "1\u201310",
       "ply_min": 1,
       "ply_max": 20,
-      "avg_cpl": 29.2,
-      "n": 2982
+      "avg_cpl": 30.5,
+      "n": 21787
     },
     {
       "label": "11\u201320",
       "ply_min": 21,
       "ply_max": 40,
-      "avg_cpl": 80.4,
-      "n": 3197
+      "avg_cpl": 76.0,
+      "n": 22016
     },
     {
       "label": "21\u201330",
       "ply_min": 41,
       "ply_max": 60,
-      "avg_cpl": 115.5,
-      "n": 2747
+      "avg_cpl": 109.9,
+      "n": 17645
     },
     {
       "label": "31\u201340",
       "ply_min": 61,
       "ply_max": 80,
-      "avg_cpl": 108.5,
-      "n": 1816
+      "avg_cpl": 105.7,
+      "n": 11816
     },
     {
       "label": "41\u201350",
       "ply_min": 81,
       "ply_max": 100,
-      "avg_cpl": 103.3,
-      "n": 1083
+      "avg_cpl": 95.6,
+      "n": 6907
     },
     {
       "label": "51+",
       "ply_min": 101,
       "ply_max": 9999,
-      "avg_cpl": 117.4,
-      "n": 821
+      "avg_cpl": 108.0,
+      "n": 6639
     }
   ]
 }

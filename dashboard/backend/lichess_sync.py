@@ -96,7 +96,7 @@ def get_public_bullet_blitz_ratings(username: str, *, cache_ttl_sec: float = 120
 
 def _get_bot_configs() -> dict[str, dict]:
     configs = {}
-    for version in ["patzer_v1", "patzer_v2", "patzer_v3", "patzer_v4"]:
+    for version in ["patzer_v1", "patzer_v2", "patzer_v3", "patzer_v4", "patzer_v5", "patzer_v6", "patzer_v7", "patzer_v8"]:
         token_key = version.upper() + "_TOKEN"
         token = os.environ.get(token_key)
         username = lichess_username_for_bot_version(version)

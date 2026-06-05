@@ -1,0 +1,85 @@
+{
+  "_timestamp": 1779897612,
+  "bots": {
+    "patzer_v1": {
+      "total_games": 586,
+      "perfs": {
+        "bullet": 223,
+        "blitz": 190,
+        "rapid": 0,
+        "classical": 0,
+        "correspondence": 0
+      }
+    },
+    "patzer_v2b": {
+      "total_games": 499,
+      "perfs": {
+        "bullet": 207,
+        "blitz": 171,
+        "rapid": 0,
+        "classical": 0,
+        "correspondence": 0
+      }
+    },
+    "patzer_v3": {
+      "total_games": 572,
+      "perfs": {
+        "bullet": 245,
+        "blitz": 178,
+        "rapid": 0,
+        "classical": 0,
+        "correspondence": 0
+      }
+    },
+    "patzer_v4": {
+      "total_games": 372,
+      "perfs": {
+        "bullet": 140,
+        "blitz": 122,
+        "rapid": 0,
+        "classical": 0,
+        "correspondence": 0
+      }
+    },
+    "patzer_v5": {
+      "total_games": 402,
+      "perfs": {
+        "bullet": 173,
+        "blitz": 112,
+        "rapid": 0,
+        "classical": 0,
+        "correspondence": 0
+      }
+    },
+    "patzer_v6": {
+      "total_games": 452,
+      "perfs": {
+        "bullet": 180,
+        "blitz": 137,
+        "rapid": 0,
+        "classical": 0,
+        "correspondence": 0
+      }
+    },
+    "patzer_v7": {
+      "total_games": 27,
+      "perfs": {
+        "bullet": 12,
+        "blitz": 10,
+        "rapid": 0,
+        "classical": 0,
+        "correspondence": 0
+      }
+    },
+    "patzer_v8": {
+      "total_games": 194,
+      "perfs": {
+        "bullet": 85,
+        "blitz": 62,
+        "rapid": 0,
+        "classical": 0,
+        "correspondence": 0
+      }
+    }
+  }
+}
