@@ -20,12 +20,14 @@ from pathlib import Path
 BASE = "https://lichess.org/api"
 
 # Lichess bot usernames: patzer_v1 → patzer_v1, patzer_v2 → patzer_v2b, etc.
+# Most follow the version ID, overrides handle signup mismatches.
 _LICHESS_USERNAME: dict[str, str] = {
     "patzer_v2": "patzer_v2b",
 }
 
 
 def lichess_username(version: str) -> str:
+    """Resolve a patzer version id to its Lichess account username."""
     return _LICHESS_USERNAME.get(version, version)
 
 
