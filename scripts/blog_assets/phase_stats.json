@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-05T22:09:21.853684+00:00",
+  "generated_at": "2026-06-19T19:14:02.789573+00:00",
   "by_version": [
     {
       "version": "patzer_v1",
@@ -53,33 +53,33 @@
     },
     {
       "version": "patzer_v6",
-      "games": 888,
-      "wins": 605,
-      "draws": 69,
-      "losses": 214,
-      "win_rate": 0.681,
+      "games": 1892,
+      "wins": 1236,
+      "draws": 147,
+      "losses": 509,
+      "win_rate": 0.653,
       "draw_rate": 0.078,
-      "loss_rate": 0.241
+      "loss_rate": 0.269
     },
     {
       "version": "patzer_v7",
-      "games": 27,
-      "wins": 18,
-      "draws": 0,
-      "losses": 9,
-      "win_rate": 0.667,
-      "draw_rate": 0.0,
-      "loss_rate": 0.333
+      "games": 436,
+      "wins": 254,
+      "draws": 33,
+      "losses": 149,
+      "win_rate": 0.583,
+      "draw_rate": 0.076,
+      "loss_rate": 0.342
     },
     {
       "version": "patzer_v8",
-      "games": 412,
-      "wins": 278,
-      "draws": 29,
-      "losses": 105,
-      "win_rate": 0.675,
-      "draw_rate": 0.07,
-      "loss_rate": 0.255
+      "games": 991,
+      "wins": 611,
+      "draws": 81,
+      "losses": 299,
+      "win_rate": 0.617,
+      "draw_rate": 0.082,
+      "loss_rate": 0.302
     }
   ]
 }

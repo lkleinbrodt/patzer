@@ -1,4 +1,165 @@
 {
-  "generated_at": "2026-06-05T22:09:21.781594+00:00",
-  "entries": []
+  "generated_at": "2026-06-19T19:14:02.410119+00:00",
+  "entries": [
+    {
+      "checkpoint": "patzer_v7@258000",
+      "version": "v7",
+      "elo": 2012.2,
+      "stderr": 29.2,
+      "games": 150,
+      "wins": 67,
+      "losses": 62,
+      "draws": 21
+    },
+    {
+      "checkpoint": "patzer_v8@204000",
+      "version": "v8",
+      "elo": 1997.6,
+      "stderr": 29.1,
+      "games": 150,
+      "wins": 62,
+      "losses": 63,
+      "draws": 25
+    },
+    {
+      "checkpoint": "patzer_v7@258",
+      "version": "v7",
+      "elo": 1958.6,
+      "stderr": 14.6,
+      "games": 700,
+      "wins": 402,
+      "losses": 182,
+      "draws": 116
+    },
+    {
+      "checkpoint": "patzer_v8@204",
+      "version": "v8",
+      "elo": 1923.7,
+      "stderr": 14.4,
+      "games": 702,
+      "wins": 366,
+      "losses": 207,
+      "draws": 129
+    },
+    {
+      "checkpoint": "patzer_v6@217",
+      "version": "v6",
+      "elo": 1895.9,
+      "stderr": 14.4,
+      "games": 700,
+      "wins": 321,
+      "losses": 252,
+      "draws": 127
+    },
+    {
+      "checkpoint": "patzer_v6@217000",
+      "version": "v6",
+      "elo": 1892.7,
+      "stderr": 29.1,
+      "games": 150,
+      "wins": 51,
+      "losses": 54,
+      "draws": 45
+    },
+    {
+      "checkpoint": "patzer_v5@196000",
+      "version": "v5",
+      "elo": 1874.9,
+      "stderr": 35.2,
+      "games": 100,
+      "wins": 46,
+      "losses": 39,
+      "draws": 15
+    },
+    {
+      "checkpoint": "patzer_v5@196",
+      "version": "v5",
+      "elo": 1832.1,
+      "stderr": 20.0,
+      "games": 400,
+      "wins": 215,
+      "losses": 120,
+      "draws": 65
+    },
+    {
+      "checkpoint": "patzer_v4@201000",
+      "version": "v4",
+      "elo": 1760.6,
+      "stderr": 35.1,
+      "games": 100,
+      "wins": 42,
+      "losses": 39,
+      "draws": 19
+    },
+    {
+      "checkpoint": "patzer_v3@180000",
+      "version": "v3",
+      "elo": 1739.4,
+      "stderr": 35.1,
+      "games": 100,
+      "wins": 38,
+      "losses": 41,
+      "draws": 21
+    },
+    {
+      "checkpoint": "patzer_v4@201",
+      "version": "v4",
+      "elo": 1724.3,
+      "stderr": 20.1,
+      "games": 402,
+      "wins": 167,
+      "losses": 172,
+      "draws": 63
+    },
+    {
+      "checkpoint": "patzer_v3@180",
+      "version": "v3",
+      "elo": 1712.6,
+      "stderr": 20.1,
+      "games": 400,
+      "wins": 157,
+      "losses": 182,
+      "draws": 61
+    },
+    {
+      "checkpoint": "patzer_v2@288",
+      "version": "v2",
+      "elo": 1527.0,
+      "stderr": 22.9,
+      "games": 400,
+      "wins": 77,
+      "losses": 247,
+      "draws": 76
+    },
+    {
+      "checkpoint": "patzer_v2@288000",
+      "version": "v2",
+      "elo": 1519.7,
+      "stderr": 36.9,
+      "games": 100,
+      "wins": 29,
+      "losses": 50,
+      "draws": 21
+    },
+    {
+      "checkpoint": "patzer_v1@40",
+      "version": "v1",
+      "elo": 1302.8,
+      "stderr": 29.6,
+      "games": 400,
+      "wins": 29,
+      "losses": 332,
+      "draws": 39
+    },
+    {
+      "checkpoint": "patzer_v1@40000",
+      "version": "v1",
+      "elo": 1249.9,
+      "stderr": 33.5,
+      "games": 128,
+      "wins": 29,
+      "losses": 71,
+      "draws": 28
+    }
+  ]
 }

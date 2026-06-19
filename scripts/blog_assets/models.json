@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-05T22:09:21.782294+00:00",
+  "generated_at": "2026-06-19T19:14:02.682262+00:00",
   "models": [
     {
       "version": "v1",
@@ -13,9 +13,9 @@
       "dim": 384,
       "what_changed": "baseline \u2014 12M params, 1M games",
       "lichess_username": "patzer_v1",
-      "best_checkpoint": null,
-      "elo_stockfish": null,
-      "elo_stderr": null,
+      "best_checkpoint": "patzer_v1@40",
+      "elo_stockfish": 1302.8,
+      "elo_stderr": 29.6,
       "elo_delta": null
     },
     {
@@ -30,10 +30,10 @@
       "dim": 384,
       "what_changed": "10\u00d7 more training data, same architecture",
       "lichess_username": "patzer_v2b",
-      "best_checkpoint": null,
-      "elo_stockfish": null,
-      "elo_stderr": null,
-      "elo_delta": null
+      "best_checkpoint": "patzer_v2@288",
+      "elo_stockfish": 1527.0,
+      "elo_stderr": 22.9,
+      "elo_delta": 224.2
     },
     {
       "version": "v3",
@@ -47,10 +47,10 @@
       "dim": 512,
       "what_changed": "3\u00d7 larger model, same data",
       "lichess_username": "patzer_v3",
-      "best_checkpoint": null,
-      "elo_stockfish": null,
-      "elo_stderr": null,
-      "elo_delta": null
+      "best_checkpoint": "patzer_v3@180000",
+      "elo_stockfish": 1739.4,
+      "elo_stderr": 35.1,
+      "elo_delta": 212.4
     },
     {
       "version": "v4",
@@ -64,10 +64,10 @@
       "dim": 512,
       "what_changed": "3.3\u00d7 more data + WSD lr schedule",
       "lichess_username": "patzer_v4",
-      "best_checkpoint": null,
-      "elo_stockfish": null,
-      "elo_stderr": null,
-      "elo_delta": null
+      "best_checkpoint": "patzer_v4@201000",
+      "elo_stockfish": 1760.6,
+      "elo_stderr": 35.1,
+      "elo_delta": 21.2
     },
     {
       "version": "v5",
@@ -81,10 +81,10 @@
       "dim": 768,
       "what_changed": "~116M params, same 36M-game corpus as v4 \u00b7 WSD auto-cooldown",
       "lichess_username": "patzer_v5",
-      "best_checkpoint": null,
-      "elo_stockfish": null,
-      "elo_stderr": null,
-      "elo_delta": null
+      "best_checkpoint": "patzer_v5@196000",
+      "elo_stockfish": 1874.9,
+      "elo_stderr": 35.2,
+      "elo_delta": 114.3
     },
     {
       "version": "v6",
@@ -98,10 +98,10 @@
       "dim": 768,
       "what_changed": "2100+ ELO filter \u00b7 same architecture as v5",
       "lichess_username": "patzer_v6",
-      "best_checkpoint": null,
-      "elo_stockfish": null,
-      "elo_stderr": null,
-      "elo_delta": null
+      "best_checkpoint": "patzer_v6@217",
+      "elo_stockfish": 1895.9,
+      "elo_stderr": 14.4,
+      "elo_delta": 21.0
     }
   ]
 }
