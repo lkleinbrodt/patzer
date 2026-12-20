@@ -1,21 +1,22 @@
 {
-  "_timestamp": 1780650016,
+  "_timestamp": 1784554886,
   "bots": {
     "patzer_v1": {
       "total_games": 586,
       "total_win": 134,
       "total_loss": 331,
       "total_draw": 121,
+      "play_time_min": 644,
       "perfs": {
         "bullet": {
           "rating": 1204,
           "games": 223,
-          "rd": 54
+          "rd": 72
         },
         "blitz": {
           "rating": 1086,
           "games": 190,
-          "rd": 54
+          "rd": 72
         },
         "rapid": {
           "rating": 3000,
@@ -39,16 +40,17 @@
       "total_win": 187,
       "total_loss": 212,
       "total_draw": 100,
+      "play_time_min": 575,
       "perfs": {
         "bullet": {
           "rating": 1351,
           "games": 207,
-          "rd": 54
+          "rd": 72
         },
         "blitz": {
           "rating": 1286,
           "games": 171,
-          "rd": 54
+          "rd": 72
         },
         "rapid": {
           "rating": 3000,
@@ -72,16 +74,17 @@
       "total_win": 324,
       "total_loss": 175,
       "total_draw": 73,
+      "play_time_min": 667,
       "perfs": {
         "bullet": {
           "rating": 1502,
           "games": 245,
-          "rd": 54
+          "rd": 73
         },
         "blitz": {
           "rating": 1380,
           "games": 178,
-          "rd": 54
+          "rd": 72
         },
         "rapid": {
           "rating": 3000,
@@ -105,16 +108,17 @@
       "total_win": 231,
       "total_loss": 97,
       "total_draw": 44,
+      "play_time_min": 442,
       "perfs": {
         "bullet": {
           "rating": 1573,
           "games": 140,
-          "rd": 56
+          "rd": 74
         },
         "blitz": {
           "rating": 1466,
           "games": 122,
-          "rd": 57
+          "rd": 75
         },
         "rapid": {
           "rating": 3000,
@@ -138,16 +142,17 @@
       "total_win": 263,
       "total_loss": 107,
       "total_draw": 32,
+      "play_time_min": 543,
       "perfs": {
         "bullet": {
           "rating": 1654,
           "games": 173,
-          "rd": 54
+          "rd": 72
         },
         "blitz": {
           "rating": 1477,
           "games": 112,
-          "rd": 56
+          "rd": 74
         },
         "rapid": {
           "rating": 3000,
@@ -167,19 +172,20 @@
       }
     },
     "patzer_v6": {
-      "total_games": 851,
-      "total_win": 577,
-      "total_loss": 208,
-      "total_draw": 66,
+      "total_games": 3995,
+      "total_win": 2489,
+      "total_loss": 1172,
+      "total_draw": 334,
+      "play_time_min": 5536,
       "perfs": {
         "bullet": {
-          "rating": 1641,
-          "games": 344,
+          "rating": 1707,
+          "games": 1607,
           "rd": 45
         },
         "blitz": {
-          "rating": 1623,
-          "games": 231,
+          "rating": 1639,
+          "games": 1135,
           "rd": 45
         },
         "rapid": {
@@ -200,20 +206,21 @@
       }
     },
     "patzer_v7": {
-      "total_games": 27,
-      "total_win": 18,
-      "total_loss": 9,
-      "total_draw": 0,
+      "total_games": 2222,
+      "total_win": 1285,
+      "total_loss": 755,
+      "total_draw": 182,
+      "play_time_min": 4045,
       "perfs": {
         "bullet": {
-          "rating": 1835,
-          "games": 12,
-          "rd": 158
+          "rating": 1841,
+          "games": 880,
+          "rd": 45
         },
         "blitz": {
-          "rating": 1627,
-          "games": 10,
-          "rd": 175
+          "rating": 1677,
+          "games": 771,
+          "rd": 45
         },
         "rapid": {
           "rating": 3000,
@@ -233,20 +240,21 @@
       }
     },
     "patzer_v8": {
-      "total_games": 371,
-      "total_win": 245,
-      "total_loss": 98,
-      "total_draw": 28,
+      "total_games": 991,
+      "total_win": 611,
+      "total_loss": 299,
+      "total_draw": 81,
+      "play_time_min": 1532,
       "perfs": {
         "bullet": {
-          "rating": 1710,
-          "games": 154,
-          "rd": 45
+          "rating": 1733,
+          "games": 387,
+          "rd": 62
         },
         "blitz": {
-          "rating": 1598,
-          "games": 102,
-          "rd": 49
+          "rating": 1596,
+          "games": 292,
+          "rd": 62
         },
         "rapid": {
           "rating": 3000,

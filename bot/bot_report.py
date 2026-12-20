@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Patzer bot daily report — per-bot deltas, trends, and highlights.
+"""Patzer bot daily report — per-bot deltas with session-vs-previous comparison.
 
 Shows only bots that played since the last check, with:
-- Games played, W/L/D, and ELO change since last snapshot
-- Trend split over last 50 games (recent 25 vs prior 25)
-- Compact result sequences per speed
-- Idle bots collapsed into one line
+- Current ELO per format with rating change since last report
+- Games played this session with W/L/D breakdown
+- Comparison to the same number of immediately preceding games
+- Idle bots collapsed into a single line
 """
+from __future__ import annotations
 
 import argparse
 import json
@@ -20,21 +21,19 @@ from pathlib import Path
 BASE = "https://lichess.org/api"
 
 # Lichess bot usernames: patzer_v1 → patzer_v1, patzer_v2 → patzer_v2b, etc.
-# Most follow the version ID, overrides handle signup mismatches.
 _LICHESS_USERNAME: dict[str, str] = {
     "patzer_v2": "patzer_v2b",
 }
 
 
 def lichess_username(version: str) -> str:
-    """Resolve a patzer version id to its Lichess account username."""
     return _LICHESS_USERNAME.get(version, version)
 
 
 BOTS = [lichess_username(f"patzer_v{i}") for i in range(1, 9)]
 
-# ── API helpers ────────────────────────────────────────────────────────
 
+# ── API helpers ────────────────────────────────────────────────────────
 
 def fetch(url: str) -> dict | list:
     req = urllib.request.Request(url)
@@ -59,7 +58,6 @@ def fetch_ndjson(url: str) -> list[dict]:
 
 
 # ── Lichess data ───────────────────────────────────────────────────────
-
 
 def user_stats(username: str) -> dict:
     """Fetch comprehensive stats for a Lichess user."""
@@ -107,7 +105,7 @@ def user_stats(username: str) -> dict:
     }
 
 
-def recent_games(username: str, n: int = 50) -> list[dict]:
+def recent_games(username: str, n: int = 100) -> list[dict]:
     """Fetch last N rated games, newest-first (as returned by Lichess API)."""
     url = f"{BASE}/games/user/{username}?max={n}&rated=true"
     games = fetch_ndjson(url)
@@ -125,7 +123,8 @@ def recent_games(username: str, n: int = 50) -> list[dict]:
         else:
             result = "L"
         speed = g.get("speed", "?")
-        ts = datetime.fromtimestamp(g["createdAt"] // 1000, tz=timezone.utc)
+        created_ts = g["createdAt"] // 1000
+        ts = datetime.fromtimestamp(created_ts, tz=timezone.utc)
         results.append({
             "id": g["id"],
             "result": result,
@@ -133,6 +132,7 @@ def recent_games(username: str, n: int = 50) -> list[dict]:
             "opponent": opp,
             "opp_rating": opp_rating,
             "my_rating": my_rating,
+            "created_at": created_ts,
             "date": ts.strftime("%Y-%m-%d %H:%M"),
         })
     return results  # newest first
@@ -140,9 +140,7 @@ def recent_games(username: str, n: int = 50) -> list[dict]:
 
 # ── Snapshot system ────────────────────────────────────────────────────
 
-
 def compute_snapshot(stats: dict[str, dict]) -> dict:
-    """Build a snapshot dict from fetched bot stats."""
     bots = {}
     for name, s in stats.items():
         if "error" in s:
@@ -153,6 +151,7 @@ def compute_snapshot(stats: dict[str, dict]) -> dict:
             "total_win": c["win"],
             "total_loss": c["loss"],
             "total_draw": c["draw"],
+            "play_time_min": s["play_time_min"],
             "perfs": {
                 f: {"rating": p["rating"], "games": p["games"], "rd": p["rd"]}
                 for f, p in s["perfs"].items()
@@ -167,66 +166,15 @@ def load_snapshot(path: Path) -> dict:
     return {"_timestamp": 0, "bots": {}}
 
 
-# ── Trend / streak analysis ────────────────────────────────────────────
+# ── Report formatting ──────────────────────────────────────────────────
+
+def fmt_rating(r: dict) -> str:
+    if r.get("prov"):
+        return "   ?"
+    return f"{r['rating']:>4d}"
 
 
-def split_trend(games: list[dict]) -> dict:
-    """Split recent games into earlier half vs recent half for trend comparison.
-
-    Games arrive newest-first; we reverse to chronological order then split.
-    Returns an info dict or None if fewer than 4 games.
-    """
-    if len(games) < 4:
-        return None
-    chrono = list(reversed(games))  # oldest → newest
-    mid = len(chrono) // 2
-    early = chrono[:mid]
-    late = chrono[mid:]
-
-    def score(gs):
-        w = sum(1 for g in gs if g["result"] == "W")
-        d = sum(1 for g in gs if g["result"] == "½")
-        return f"{w + d/2:.0f}/{len(gs)}"
-
-    early_score = sum(1 for g in early if g["result"] == "W") + 0.5 * sum(1 for g in early if g["result"] == "½")
-    late_score = sum(1 for g in late if g["result"] == "W") + 0.5 * sum(1 for g in late if g["result"] == "½")
-    early_pct = early_score / len(early) * 100
-    late_pct = late_score / len(late) * 100
-
-    diff = late_pct - early_pct
-    if diff >= 8:
-        arrow = "↗"  # climbing
-    elif diff >= 3:
-        arrow = "↗"  # slight up
-    elif diff <= -8:
-        arrow = "↘"  # slipping
-    elif diff <= -3:
-        arrow = "↘"  # slight down
-    else:
-        arrow = "→"  # flat
-
-    return {
-        "early_score": f"{early_score:.1f}/{len(early)}",
-        "late_score": f"{late_score:.1f}/{len(late)}",
-        "early_pct": f"{early_pct:.0f}%",
-        "late_pct": f"{late_pct:.0f}%",
-        "arrow": arrow,
-    }
-
-
-def longest_streak(games: list[dict], result: str = "W") -> int:
-    """Count longest consecutive streak of a given result in newest-first order."""
-    best = cur = 0
-    for g in games:
-        if g["result"] == result:
-            cur += 1
-            best = max(best, cur)
-        else:
-            cur = 0
-    return best
-
-
-def format_rating_change(old: dict, new: dict) -> str:
+def rating_change(old: dict, new: dict) -> str:
     """Format a rating change string for one speed format."""
     if old is None or new is None:
         return ""
@@ -242,46 +190,37 @@ def format_rating_change(old: dict, new: dict) -> str:
     return "—"
 
 
-# ── Report formatting ──────────────────────────────────────────────────
+def wld_summary(games: list[dict]) -> tuple[int, int, int]:
+    """Return (wins, losses, draws) for a list of games."""
+    w = sum(1 for g in games if g["result"] == "W")
+    l = sum(1 for g in games if g["result"] == "L")
+    d = sum(1 for g in games if g["result"] == "½")
+    return w, l, d
 
 
-def fmt_rating(r: dict) -> str:
-    if r.get("prov"):
-        return "   ?"
-    return f"{r['rating']:>4d}"
-
-
-def compact_sequence(games: list[dict], speed: str, max_len: int = 60) -> str:
-    """Build a compact W/L/½ string for a speed, truncated."""
-    gs = [g for g in games if g["speed"] == speed]
-    if not gs:
-        return ""
-    seq = "".join(g["result"] for g in gs)
-    if len(seq) > max_len:
-        seq = seq[:max_len] + "…"
-    return seq
+def score_pct(w: int, l: int, d: int) -> float:
+    total = w + l + d
+    if total == 0:
+        return 0.0
+    return (w + 0.5 * d) / total * 100
 
 
 def generate_report(
     current_stats: dict[str, dict],
     prev_snapshot: dict,
-    prev_timestamp: int,
-    show_recent: bool = True,
 ) -> str:
-    """Generate the daily report, only including bots with new games."""
+    """Generate the simplified daily report."""
     prev_bots = prev_snapshot.get("bots", {})
-    prev_time = datetime.fromtimestamp(prev_timestamp, tz=timezone.utc)
     now = datetime.now(timezone.utc)
 
     # Classify bots
-    active = []  # (name, stats, delta_info)
-    idle_names = []
+    active: list[tuple[str, dict, int, dict]] = []
+    idle_names: list[str] = []
 
     for name in BOTS:
         s = current_stats.get(name)
         if not s or "error" in s:
             continue
-
         prev = prev_bots.get(name)
         prev_total = prev["total_games"] if prev else 0
         cur_total = s["count"]["all"]
@@ -293,8 +232,7 @@ def generate_report(
             idle_names.append(name)
 
     if not active:
-        since = prev_time.strftime("%b %d")
-        return f"No bot activity since {since}."
+        return f"No bot activity since last report."
 
     lines = []
     date_str = now.strftime("%a %b %d")
@@ -306,50 +244,103 @@ def generate_report(
     for name, s, delta, prev in active:
         c = s["count"]
         p = s["perfs"]
-        playing = f"♪ game/{s['game_id'][:8]}" if s["currently_playing"] else ""
+        playing = f" ♪" if s["currently_playing"] else ""
 
-        # Delta W/L/D
+        # Delta W/L/D for this session
         if prev:
             dw = c["win"] - prev["total_win"]
             dl = c["loss"] - prev["total_loss"]
             dd = c["draw"] - prev["total_draw"]
-            # Sanity: if counts are off, recompute from delta
-            if dw + dl + dd != delta and delta > 0:
-                # Lichess counts might not sum perfectly; fallback
-                pass
         else:
             dw, dl, dd = c["win"], c["loss"], c["draw"]
 
-        score_net = dw + dd / 2
-        score_pct = score_net / delta * 100 if delta > 0 else 0
+        score_this = score_pct(dw, dl, dd)
+        delta_str = f"+{delta} games · {dw}W {dl}L {dd}D ({score_this:.0f}%)"
 
-        # Per-format rating changes
+        # Rating changes — fold into header
         prev_perfs = prev.get("perfs", {}) if prev else {}
-        bullet_change = format_rating_change(prev_perfs.get("bullet"), p["bullet"])
-        blitz_change = format_rating_change(prev_perfs.get("blitz"), p["blitz"])
-
-        # Header line
+        bullet_ch = rating_change(prev_perfs.get("bullet"), p["bullet"])
+        blitz_ch = rating_change(prev_perfs.get("blitz"), p["blitz"])
         bullet_str = f"{fmt_rating(p['bullet'])}"
         blitz_str = f"{fmt_rating(p['blitz'])}"
-        header = f"── {name} ──  bullet {bullet_str}  blitz {blitz_str}"
-        if s.get("currently_playing"):
-            header += f"  {playing}"
+
+        header = f"── {name} ──  bullet {bullet_str}  blitz {blitz_str}{playing}"
+
+        # ── Previous-period comparison ────────────────────────────
+        # Fetch enough games to cover this session + the preceding window
+        fetch_n = min(2 * delta + 10, 200)
+        games = recent_games(name, fetch_n)
+        prev_block: list[dict] = []
+        trend_arrow = ""
+        prev_summary = ""
+        avg_opp = ""
+        avg_opp_prev = ""
+        pace_str = ""
+
+        if games and delta > 1:
+            # Most recent `delta` games = this session
+            this_block = games[:delta]
+            # Next `delta` games = prior period
+            prev_block = games[delta:min(2 * delta, len(games))]
+
+            if prev_block:
+                pw, pl, pd = wld_summary(prev_block)
+                score_prev = score_pct(pw, pl, pd)
+                diff = score_this - score_prev
+                if diff >= 5:
+                    trend_arrow = " ↑"
+                elif diff <= -5:
+                    trend_arrow = " ↓"
+                else:
+                    trend_arrow = " →"
+                prev_summary = f"  Prev {len(prev_block)}: {pw}W {pl}L {pd}D ({score_prev:.0f}%)"
+
+            # Avg opponent rating this session
+            opp_ratings = [g["opp_rating"] for g in this_block if isinstance(g["opp_rating"], int)]
+            if opp_ratings:
+                avg_this = sum(opp_ratings) / len(opp_ratings)
+                avg_opp = f"  Avg opp: {avg_this:.0f}"
+
+            # Avg opponent rating previous period
+            if prev_block:
+                opp_ratings_prev = [g["opp_rating"] for g in prev_block if isinstance(g["opp_rating"], int)]
+                if opp_ratings_prev:
+                    avg_that = sum(opp_ratings_prev) / len(opp_ratings_prev)
+                    avg_opp_prev = f" (prev: {avg_that:.0f})"
+
+            # Session pace from game timestamps (includes matchmaking gaps)
+            timestamps = [g["created_at"] for g in this_block if g.get("created_at")]
+            if len(timestamps) >= 2:
+                active_hours = (max(timestamps) - min(timestamps)) / 3600
+                if active_hours > 0:
+                    pace_str = f"Session: {delta / active_hours:.1f}g/h"
+
+        # ── Game length (from Lichess play_time) ────────────────────
+        game_len_str = ""
+        if prev and delta > 0:
+            prev_play = prev.get("play_time_min", 0)
+            cur_play = s.get("play_time_min", 0)
+            play_delta = cur_play - prev_play
+            if play_delta > 0:
+                avg_len = play_delta / delta
+                game_len_str = f"Avg game: {avg_len:.1f}m"
+
+        # ── Build lines ───────────────────────────────────────────
         lines.append(header)
 
-        # Delta line
-        delta_stats = f"+{delta} games · {dw}W {dl}L {dd}D ({score_net:.0f}/{delta} · {score_pct:.0f}%)"
-        lines.append(f"  {delta_stats}")
+        # Session line
+        lines.append(f"  {delta_str}{trend_arrow}{'' if playing else ''}")
 
         # Rating changes
-        changes = []
+        rating_parts = []
         for fmt_key, fmt_label in [("bullet", "bullet"), ("blitz", "blitz")]:
-            ch = format_rating_change(prev_perfs.get(fmt_key), p[fmt_key])
+            ch = rating_change(prev_perfs.get(fmt_key), p[fmt_key])
             if ch:
-                changes.append(f"{fmt_label}: {p[fmt_key]['rating']} ({ch})")
-        if changes:
-            lines.append(f"  {'  '.join(changes)}")
+                rating_parts.append(f"{fmt_label}: {p[fmt_key]['rating']} ({ch})")
+        if rating_parts:
+            lines.append(f"  {'  '.join(rating_parts)}")
         elif delta > 0:
-            # Provisional bot — show raw ratings
+            # Provisional — show raw ratings with game count
             rat_parts = []
             for fmt_key in ["bullet", "blitz"]:
                 r = p[fmt_key]
@@ -360,48 +351,44 @@ def generate_report(
             if any(p[f]["prov"] for f in ["bullet", "blitz"] if p[f]["games"] > 0):
                 lines.append(f"  ⚠ rating provisional")
 
-        # Recent games and trends
-        if show_recent:
-            games = recent_games(name, 50)
-            if games:
-                w = sum(1 for g in games if g["result"] == "W")
-                l = sum(1 for g in games if g["result"] == "L")
-                d = sum(1 for g in games if g["result"] == "½")
-                score = w + 0.5 * d
+        # Previous-period comparison
+        if prev_summary:
+            lines.append(prev_summary)
 
-                # Trend split
-                trend = split_trend(games)
-                trend_str = ""
-                if trend:
-                    trend_str = f"  recent 25: {trend['late_score']} {trend['arrow']} vs {trend['early_score']}"
+        # Avg opponent rating
+        if avg_opp:
+            lines.append(f"{avg_opp}{avg_opp_prev}")
 
-                lines.append(f"  Last {len(games)}: {w}W {l}L {d}D ({score:.0f}/{len(games)} · {score/len(games)*100:.0f}%){trend_str}")
+        # Game length & session pace
+        timing_parts = [p for p in [game_len_str, pace_str] if p]
+        if timing_parts:
+            lines.append(f"  {'  ·  '.join(timing_parts)}")
 
-                # Compact sequences per speed (compact, one per line)
-                for sp in ["bullet", "blitz"]:
-                    seq = compact_sequence(games, sp)
-                    if seq:
-                        # rating range: first (newest) → last (oldest)
-                        sp_games = [g for g in games if g["speed"] == sp]
-                        if sp_games:
-                            newest_rating = sp_games[0]["my_rating"]
-                            oldest_rating = sp_games[-1]["my_rating"]
-                            lines.append(f"  {sp:<7} {seq}  ({oldest_rating}→{newest_rating})")
+        # Noteworthy
+        notes = []
+        # New peaks
+        for fmt_key in ["bullet", "blitz"]:
+            r = p[fmt_key]
+            if isinstance(r["rating"], int) and prev_perfs.get(fmt_key, {}).get("rating"):
+                prev_r = prev_perfs[fmt_key]["rating"]
+                if isinstance(prev_r, int) and r["rating"] > prev_r:
+                    notes.append(f"✦ new peak ({fmt_key}: {r['rating']})")
+        # Best streak
+        if prev_block and this_block:
+            # Longest win streak across all fetched games (for display)
+            all_games = this_block + prev_block  # newest first
+            best = cur = 0
+            for g in all_games:
+                if g["result"] == "W":
+                    cur += 1
+                    best = max(best, cur)
+                else:
+                    cur = 0
+            if best >= 4:
+                notes.append(f"Best streak: {best}W")
 
-                # Streak
-                ws = longest_streak(games, "W")
-                if ws >= 4:
-                    lines.append(f"  Best streak: {ws}W")
-
-                # Noteworthy
-                for fmt_key in ["bullet", "blitz"]:
-                    r = p[fmt_key]
-                    if isinstance(r["rating"], int) and prev_perfs.get(fmt_key, {}).get("rating"):
-                        prev_r = prev_perfs[fmt_key]["rating"]
-                        if isinstance(prev_r, int):
-                            # New peak
-                            if r["rating"] > prev_r:
-                                lines.append(f"  ✦ new peak ({fmt_key}: {r['rating']})")
+        if notes:
+            lines.append(f"  {' · '.join(notes)}")
 
         lines.append("")
 
@@ -424,11 +411,11 @@ def generate_report(
 
 # ── CLI ────────────────────────────────────────────────────────────────
 
-
 def main():
-    ap = argparse.ArgumentParser(description="Patzer bot daily report with delta tracking")
-    ap.add_argument("bots", nargs="*", metavar="BOT", help="Bot names (default: all v1-v8)")
-    ap.add_argument("--no-recent", action="store_true", help="Skip recent games section")
+    ap = argparse.ArgumentParser(
+        description="Patzer bot daily report — session-vs-previous comparison"
+    )
+    ap.add_argument("bots", nargs="*", metavar="BOT", help="Bot names (default: all v1–v8)")
     ap.add_argument("--json", action="store_true", help="Output raw JSON snapshot (for cron)")
     ap.add_argument("--since", type=Path, help="Compare against previous snapshot file")
     args = ap.parse_args()
@@ -437,11 +424,10 @@ def main():
     if not bots:
         bots = BOTS
 
-    # Fetch all bot stats (once per bot)
+    # Fetch all bot stats
     current_stats: dict[str, dict] = {}
     for name in bots:
-        s = user_stats(name)
-        current_stats[name] = s
+        current_stats[name] = user_stats(name)
 
     # ── --json mode ────────────────────────────────────────────────
     if args.json:
@@ -460,7 +446,7 @@ def main():
         )
         new_games = cur_total - prev_total
 
-        # Save snapshot (always, so baseline advances even on quiet days)
+        # Save snapshot (always advances baseline)
         args.since.write_text(json.dumps(compute_snapshot(current_stats), indent=2))
 
         if new_games == 0:
@@ -474,14 +460,12 @@ def main():
             generate_report(
                 current_stats,
                 prev,
-                prev.get("_timestamp", 0),
-                show_recent=not args.no_recent,
             )
         )
         return
 
     # ── One-off mode ───────────────────────────────────────────────
-    print(generate_report(current_stats, {"bots": {}, "_timestamp": 0}, 0, show_recent=not args.no_recent))
+    print(generate_report(current_stats, {"bots": {}, "_timestamp": 0}))
 
 
 if __name__ == "__main__":
